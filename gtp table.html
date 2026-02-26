@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toyota Table Style</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      background-color: #fff;
+      padding: 12px 0;
+      margin: 0 8px;
+      gap: 70px;
+    }
+
+    .material-symbols-outlined {
+      color: #DD0D0D;
+      cursor: pointer;
+    }
+
+    h1 {
+      color: #DD0D0D;
+      text-transform: uppercase;
+    }
+
+    .location {
+      margin-left: 20px;
+    }
+
+    .search {
+      padding-right: 12px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #F0F0F0;
+      padding: 12px 0;
+      font-size: 20px;
+    }
+
+    /* Main container */
+    .main-container {
+      background-color: #E6E6E6;
+      padding: 12px;
+    }
+
+    .label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .table-header {
+      background-color: #24334E;
+      padding: 8px 28px;
+      font-size: 18px;
+      color: #fff;
+      width:30%;
+      margin: 12px 0 8px 0;
+    }
+
+    /* Paragraph row */
+    .level-list {
+      background-color: #24334E;
+      padding: 16px;
+      font-size: 16px;
+      color: #fff;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .table-arrow {
+      color:#FF0909;
+      transition: transform 0.3s ease;
+    }
+
+    .table-arrow.rotate {
+      transform: rotate(180deg);
+    }
+
+    /* Hidden table */
+    .hidden-table {
+      max-height: 0;
+      overflow-x: scroll;
+      transition: max-height 0.4s ease;
+      background: #fff;
+      width:130%;
+      
+    }
+
+    .hidden-table.show {
+      max-height: 300px;
+      
+    }
+
+    table {
+      width:150%;
+      border-collapse: collapse;
+    }
+    th{
+    text-transform: uppercase;
+    background-color:#ECECEC;
+    }
+    td,
+    th {
+      border: 1px solid #797979;
+      padding: 10px;
+      text-align: center;
+      font-size: 14px;
+      
+    }
+        /* nav bar toggle css */
+  .menu{
+  display:none;
+  position:fixed;
+  top:60px;
+  left:0;
+  width:100%;
+  background:#697296;
+  height:96vh;
+  border-radius: 26px 26px 0 0;
+  padding:20px;
+  z-index:10;
+}
+
+.menu a{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  text-decoration:none;
+  color:#fff;
+  padding:15px 0;
+  border-bottom:1px solid rgba(255,255,255,0.2);
+  font-size:20px;
+}
+.popup-close{
+  color:#fff;
+}    
+
+/* responsive  layout from here */
+/* Mobile Responsive */
+
+
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="popup-nav" onclick="toggleMenu()">
+      <span class="material-symbols-outlined" >menu</span>
+    </div>
+    
+    <!-- popup nav bar -->
+    
+<div class="menu" id="menu">
+      <div class="popup-nav" onclick="toggleMenu()">
+      <span class="material-symbols-outlined popup-close" >menu</span>
+    </div>
+    
+  <a href="#">Home <span>›</span></a>
+  <a href="#">About <span>›</span></a>
+  <a href="#">Services <span>›</span></a>
+  <a href="#">Contact <span>›</span></a>
+</div>
+    <h1>toyota</h1>
+    <div class="location">
+      <span class="material-symbols-outlined search">search</span>
+      <span class="material-symbols-outlined">wifi_calling_bar_3</span>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h3>SPECIFICATIONS</h3>
+  </div>
+
+  <div class="main-container">
+    <div class="label">
+      <h5 class="table-header">DIESEL</h5>
+
+      <!-- Repeat Block -->
+      <div class="para-with-table">
+        <div class="level-list" onclick="toggleTable(this)">
+          grad
+          <span class="material-symbols-outlined table-arrow">
+            keyboard_arrow_down
+          </span>
+        </div>
+        <div class="hidden-table">
+          <table>
+            <tr>
+              <th>g</th>
+              <th>gx</th>
+              <th>gx+</th>
+              <th>vx</th>
+              <th>zx</th>
+            </tr>
+            <tr>
+              <td>manual</td>
+            <td>manual</td>
+            <td>manual</td>
+            <td>manual</td>
+            <td>manual</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="para-with-table">
+        <div class="level-list" onclick="toggleTable(this)">
+          engine type
+          <span class="material-symbols-outlined table-arrow">
+            keyboard_arrow_down
+          </span>
+        </div>
+        <div class="hidden-table">
+          <table>
+            <tr>
+              <th>grade</th>
+               <th>g</th>
+              <th>gx</th>
+              <th>gx+</th>
+              <th>vx</th>
+              <th>zx</th>
+            </tr>
+            <tr>
+              <th>fuel type</th>
+              <td>diesel</td>
+              <td>Diesel</td>
+              <td>Diesel</td>
+              <td>Diesel</td>
+              <td>Diesel</td>
+            </tr>
+            <tr>
+              <th>seat capacity</th>
+              <td>7 / 8 N seater</td>
+              <td>7 / 8 N seater</td>
+              <td>7 / 8 N seater</td>
+              <td>7 / 8 N seater</td>
+              <td>7 / 8 N seater</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+<div class="para-with-table">
+<div class="level-list" onclick="toggleTable(this)">
+  engine, transmission & chassis
+  <span class="material-symbols-outlined table-arrow arrow" onclick="toggleTable()">
+    keyboard_arrow_down
+  </span>
+  </div>
+  <div class="hidden-table">
+ <table>
+            <tr>
+        <th>grade</th>
+          <th>g</th>
+        <th>gx</th>
+          <th>gx+</th>
+          <th>vx</th>
+            <th>zx</th>
+            </tr>
+            <tr>
+           <th>displacement</th>
+            <td colspan="5">0.002393m3(2393cm3)</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            </tr>
+             <tr>
+   <th>drive mode</th>
+   <td colspan="5">ECO & Power Mode</td>
+   <td></td>
+   <td></td>
+   <td></td>
+ </tr>
+  <tr>
+   <th>max.output</th>
+   <td colspan="5">110kW (150PS) @ 56.66 s-1</td>
+   <td></td>
+   <td></td>
+   <td></td>
+ </tr>
+  <tr>
+   <th>max. torque</th>
+   <td colspan="5">343 Nm (35.0 kg-m) @ 23.33 – 46.66 s-1</td>
+   <td></td>
+   <td></td>
+   <td></td>
+ </tr>
+  <tr>
+   <th>transmission</th>
+   <td colspan="5">5 SPEED MANUAL</td>
+   <td></td>
+   <td></td>
+   <td></td>
+ </tr>
+ <tr>
+   <th>tyre</th>
+   <td>205/65 R16 (40.64cm), Steel Wheels###	</td>
+   <td>205/65 R16 (40.64cm), Alloy Wheels###</td>
+   <td>215/55 R17 (43.18cm) Alloy Wheels</td>
+ </tr>
+          </table>
+  </div>
+  </div>
+  
+<div class="para-with-table">
+     <div class="level-list" onclick="toggleTable(this)">
+  exterior 
+  <span class="material-symbols-outlined table-arrow arrow" onclick="toggleTable()">
+    keyboard_arrow_down
+  </span>
+  </div>
+  <div class="hidden-table">
+ <table>
+  <tr>
+    <th>grade</th>
+    <th>g</th>
+    <th>gx</th>
+    <th>gx+</th>
+    <th>vx</th>
+    <th>zx</th>
+  </tr>
+  <tr>
+    <th>fuel type</th>
+    <td>diesel</td>
+    <td>Diesel</td>
+    <td>Diesel</td>
+    <td>Diesel</td>
+    <td>Diesel</td>
+  </tr>
+  <tr>
+    <th>seat capacity</th>
+    <td>7 / 8 N seater</td>
+    <td>7 / 8 N seater</td>
+    <td>7 / 8 N seater</td>
+    <td>7 / 8 N seater</td>
+    <td>7 / 8 N seater</td>
+  </tr>
+</table>
+  </div>
+  </div>
+  
+<div class="para-with-table">
+<div class="level-list" onclick="toggleTable(this)">
+  interior 
+  <span class="material-symbols-outlined table-arrow arrow" onclick="toggleTable()">
+    keyboard_arrow_down
+  </span>
+</div>
+  <div class="hidden-table">
+     <table>
+   <tr>
+     <th>g</th>
+     <th>gx</th>
+     <th>gx+</th>
+     <th>vx</th>
+     <th>zx</th>
+   </tr>
+   <tr>
+     <td>manual</td>
+     <td>manual</td>
+     <td>manual</td>
+     <td>manual</td>
+     <td>manual</td>
+   </tr>
+ </table>
+  </div>
+  </div>
+  
+<div class="para-with-table">
+<div class="level-list" onclick="toggleTable(this)">
+  seat comfort & convenience 
+  <span class="material-symbols-outlined table-arrow arrow" onclick="toggleTable()">
+    keyboard_arrow_down
+  </span>
+</div>
+  <div class="hidden-table">
+ <table>
+   <tr>
+     <th>g</th>
+     <th>gx</th>
+     <th>gx+</th>
+     <th>vx</th>
+     <th>zx</th>
+   </tr>
+   <tr>
+     <td>manual</td>
+     <td>manual</td>
+     <td>manual</td>
+     <td>manual</td>
+     <td>manual</td>
+   </tr>
+ </table>
+  </div>
+  </div>
+  
+  
+      <div class="para-with-table">
+        <div class="level-list" onclick="toggleTable(this)">
+          safety & security
+          <span class="material-symbols-outlined table-arrow">
+            keyboard_arrow_down
+          </span>
+        </div>
+        <div class="hidden-table">
+    <table>
+  <tr>
+    <th>grade</th>
+    <th>g</th>
+    <th>gx</th>
+    <th>gx+</th>
+    <th>vx</th>
+    <th>zx</th>
+  </tr>
+  <tr>
+    <th>displacement</th>
+    <td colspan="5">0.002393m3(2393cm3)</td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <th>drive mode</th>
+    <td colspan="5">ECO & Power Mode</td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <th>max.output</th>
+    <td colspan="5">110kW (150PS) @ 56.66 s-1</td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <th>max. torque</th>
+    <td colspan="5">343 Nm (35.0 kg-m) @ 23.33 – 46.66 s-1</td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <th>transmission</th>
+    <td colspan="5">5 SPEED MANUAL</td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <th>tyre</th>
+    <td>205/65 R16 (40.64cm), Steel Wheels### </td>
+    <td>205/65 R16 (40.64cm), Alloy Wheels###</td>
+    <td>215/55 R17 (43.18cm) Alloy Wheels</td>
+  </tr>
+</table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function toggleTable(element) {
+      const parent = element.parentElement;
+      const table = parent.querySelector(".hidden-table");
+      const arrow = element.querySelector(".table-arrow");
+
+      table.classList.toggle("show");
+      arrow.classList.toggle("rotate");
+    }
+    
+    function toggleMenu(){
+  const menu = document.getElementById("menu");
+  menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+  </script>
+
+</body>
+</html>
